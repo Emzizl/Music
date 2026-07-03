@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>🎵 Neon Music Universe</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#04070d;
+color:white;
+overflow-x:hidden;
+min-height:100vh;
+}
+
+/* ===== Animated Background ===== */
+
+body::before{
+content:"";
+position:fixed;
+width:200%;
+height:200%;
+left:-50%;
+top:-50%;
+background:
+radial-gradient(circle,#4b6fff55 0%,transparent 30%),
+radial-gradient(circle,#ff00aa33 0%,transparent 25%),
+radial-gradient(circle,#00ffee33 0%,transparent 25%);
+animation:bgMove 25s linear infinite;
+z-index:-3;
+}
+
+@keyframes bgMove{
+
+0%{
+transform:rotate(0deg) scale(1);
+}
+
+50%{
+transform:rotate(180deg) scale(1.15);
+}
+
+100%{
+transform:rotate(360deg) scale(1);
+}
+
+}
+
+/* Stars */
+
+.stars{
+position:fixed;
+inset:0;
+overflow:hidden;
+z-index:-2;
+}
+
+.star{
+position:absolute;
+background:white;
+border-radius:50%;
+animation:twinkle 4s infinite;
+}
+
+@keyframes twinkle{
+
+0%,100%{
+opacity:.2;
+}
+
+50%{
+opacity:1;
+}
+
+}
+
+/* Header */
+
+header{
+
+padding:60px 20px;
+text-align:center;
+
+}
+
+header h1{
+
+font-size:55px;
+font-weight:700;
+
+background:linear-gradient(90deg,#00ffe1,#4d8dff,#ff00c8);
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+
+margin-bottom:15px;
+
+}
+
+header p{
+
+color:#b6bdd1;
+font-size:18px;
+
+}
+
+/* Glass Card */
+
+.card{
+
+width:min(900px,90%);
+margin:35px auto;
+
+padding:30px;
+
+background:rgba(255,255,255,.08);
+
+backdrop-filter:blur(20px);
+
+border:1px solid rgba(255,255,255,.12);
+
+border-radius:25px;
+
+box-shadow:
+0 0 30px rgba(0,255,255,.08);
+
+transition:.35s;
+
+}
+
+.card:hover{
+
+transform:translateY(-6px);
+
+box-shadow:
+0 0 45px rgba(0,255,255,.25);
+
+}
+
+.card h2{
+
+margin-bottom:18px;
+
+font-size:28px;
+
+color:#00ffe5;
+
+}
+
+.card ul{
+
+list-style:none;
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(220px,1fr));
+
+gap:14px;
+
+}
+
+.card li{
+
+padding:14px;
+
+border-radius:14px;
+
+background:rgba(255,255,255,.05);
+
+transition:.3s;
+
+}
+
+.card li:hover{
+
+background:#00d0ff22;
+
+transform:scale(1.03);
+
+}
+/* ===== Music Player ===== */
+
+.player{
+
+width:min(900px,90%);
+margin:30px auto;
+
+padding:25px;
+
+border-radius:25px;
+
+background:rgba(255,255,255,.08);
+
+backdrop-filter:blur(20px);
+
+border:1px solid rgba(255,255,255,.12);
+
+box-shadow:0 0 30px rgba(0,255,255,.08);
+
+}
+
+.song{
+
+display:flex;
+align-items:center;
+gap:20px;
+
+}
+
+.cover{
+
+width:95px;
+height:95px;
+
+border-radius:20px;
+
+background:linear-gradient(135deg,#00e5ff,#4f7cff,#ff00aa);
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+font-size:42px;
+
+box-shadow:0 0 25px #00e5ff66;
+
+}
+
+.info{
+
+flex:1;
+
+}
+
+.info h3{
+
+font-size:24px;
+margin-bottom:6px;
+
+}
+
+.info p{
+
+color:#aab6d8;
+
+}
+
+.controls{
+
+display:flex;
+justify-content:center;
+gap:15px;
+
+margin:25px 0;
+
+}
+
+.controls button{
+
+width:55px;
+height:55px;
+
+border:none;
+outline:none;
+
+border-radius:50%;
+
+background:#101a2b;
+
+color:white;
+
+font-size:20px;
+
+cursor:pointer;
+
+transition:.3s;
+
+box-shadow:0 0 15px rgba(0,255,255,.15);
+
+}
+
+.controls button:hover{
+
+transform:scale(1.12);
+
+background:#00d0ff;
+
+color:#000;
+
+box-shadow:0 0 30px #00d0ff;
+
+}
+
+.progress{
+
+width:100%;
+height:10px;
+
+background:#16233f;
+
+border-radius:999px;
+
+overflow:hidden;
+
+margin-top:15px;
+
+}
+
+.progress-bar{
+
+height:100%;
+
+width:30%;
+
+background:linear-gradient(90deg,#00ffd5,#4d8dff);
+
+border-radius:999px;
+
+transition:.3s;
+
+}
+
+.time{
+
+margin-top:10px;
+
+display:flex;
+justify-content:space-between;
+
+font-size:14px;
+
+color:#9aa8cb;
+
+}
+
+.volume{
+
+margin-top:25px;
+
+display:flex;
+align-items:center;
+gap:15px;
+
+}
+
+.volume span{
+
+font-size:22px;
+
+}
+
+.volume input{
+
+flex:1;
+
+accent-color:#00eaff;
+
+cursor:pointer;
+
+}
+
+/* Playlist */
+
+.playlist{
+
+width:min(900px,90%);
+margin:35px auto;
+
+display:grid;
+
+gap:14px;
+
+}
+
+.track{
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+padding:18px 22px;
+
+border-radius:18px;
+
+background:rgba(255,255,255,.06);
+
+transition:.3s;
+
+cursor:pointer;
+
+}
+
+.track:hover{
+
+background:#00d0ff22;
+
+transform:translateX(8px);
+
+}
+
+.track-left{
+
+display:flex;
+
+align-items:center;
+
+gap:15px;
+
+}
+
+.track-number{
+
+width:36px;
+height:36px;
+
+border-radius:50%;
+
+background:#00d0ff22;
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+color:#00f2ff;
+
+font-weight:bold;
+
+}
+
+.track-name{
+
+font-weight:600;
+
+}
+
+.track-author{
+
+font-size:13px;
+
+color:#98a6ca;
+
+}
+
+.track-time{
+
+color:#9eb1d7;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<header>
+
+<h1>🎧 Neon Music Universe</h1>
+
+<p>Future Music Experience</p>
+
+</header>
+
+<div class="card">
+
+<h2>Возможности</h2>
+
+<ul>
+
+<li>🎵 Современный интерфейс</li>
+<li>🌌 Неоновый фон</li>
+<li>✨ Glass Design</li>
+<li>🎧 Музыкальный плеер</li>
+<li>📂 Плейлист</li>
+<li>💙 Красивые анимации</li>
+
+</ul>
+
+</div>
+
+<div class="player">
+
+<div class="song">
+
+<div class="cover">🎵</div>
+
+<div class="info">
+
+<h3>Night Drive</h3>
+
+<p>Neon Artist</p>
+
+</div>
+
+</div>
+
+<div class="controls">
+
+<button>⏮</button>
+
+<button>▶</button>
+
+<button>⏭</button>
+
+</div>
+
+<div class="progress">
+
+<div class="progress-bar"></div>
+
+</div>
+
+<div class="time">
+
+<span>1:12</span>
+
+<span>3:45</span>
+
+</div>
+
+<div class="volume">
+
+<span>🔊</span>
+
+<input type="range" value="70">
+
+</div>
+
+</div>
+
+<div class="playlist">
+<div class="track">
+    <div class="track-left">
+        <div class="track-number">1</div>
+        <div>
+            <div class="track-name">Night Drive</div>
+            <div class="track-author">Neon Artist</div>
+        </div>
+    </div>
+    <div class="track-time">3:45</div>
+</div>
+
+<div class="track">
+    <div class="track-left">
+        <div class="track-number">2</div>
+        <div>
+            <div class="track-name">Cyber Sky</div>
+            <div class="track-author">Galaxy Studio</div>
+        </div>
+    </div>
+    <div class="track-time">4:12</div>
+</div>
+
+<div class="track">
+    <div class="track-left">
+        <div class="track-number">3</div>
+        <div>
+            <div class="track-name">Dream Waves</div>
+            <div class="track-author">Future Sound</div>
+        </div>
+    </div>
+    <div class="track-time">2:58</div>
+</div>
+
+<div class="track">
+    <div class="track-left">
+        <div class="track-number">4</div>
+        <div>
+            <div class="track-name">Infinity</div>
+            <div class="track-author">Universe</div>
+        </div>
+    </div>
+    <div class="track-time">5:01</div>
+</div>
+
+<div class="track">
+    <div class="track-left">
+        <div class="track-number">5</div>
+        <div>
+            <div class="track-name">Digital Love</div>
+            <div class="track-author">SynthX</div>
+        </div>
+    </div>
+    <div class="track-time">3:29</div>
+</div>
+
+</div>
+
+<script>
+
+// Создание звёзд
+const stars=document.querySelector(".stars");
+
+for(let i=0;i<120;i++){
+
+const star=document.createElement("div");
+
+star.className="star";
+
+star.style.width=Math.random()*3+1+"px";
+star.style.height=star.style.width;
+
+star.style.left=Math.random()*100+"%";
+star.style.top=Math.random()*100+"%";
+
+star.style.animationDelay=Math.random()*5+"s";
+
+stars.appendChild(star);
+
+}
+
+// Кнопка Play
+
+const playBtn=document.querySelectorAll(".controls button")[1];
+
+let playing=false;
+
+playBtn.onclick=()=>{
+
+playing=!playing;
+
+playBtn.textContent=playing?"⏸":"▶";
+
+}
+
+// Прогресс
+
+const progress=document.querySelector(".progress-bar");
+
+let percent=30;
+
+setInterval(()=>{
+
+if(!playing) return;
+
+percent++;
+
+if(percent>100) percent=0;
+
+progress.style.width=percent+"%";
+
+},120);
+
+</script>
+
+</body>
+</html>
